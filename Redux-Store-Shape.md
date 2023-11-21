@@ -1,72 +1,143 @@
 ```js
 store = {
-  session: {},
-  spots: {
-    // Notice there are two slices of state within spots. This is to handle your two different routes for getting a spot.
-    // Refer to your API Docs to get more information.
-    allSpots: {
-      [spotId]: {
-        spotData,
+  session: { user: null },
+  groups: {
+    [groupId]: {
+      id: number,
+      organizerId: number,
+      name: string,
+      about: string,
+      type: string | boolean,
+      private: boolean,
+      city: string,
+      state: string,
+      createdAt: string,
+      updatedAt: string,
+      numMembers: number,
+      GroupImages: [
+        {
+          id: number,
+          url: string,
+          preview: boolean,
+        },
+        {
+          id: number,
+          url: string,
+          preview: boolean,
+        },
+      ],
+      Organizer: {
+        id: number,
+        firstName: string,
+        lastName: string,
       },
-      // These optional ordered lists are for you to be able to store an order in which you want your data displayed.
-      // you can do this on the frontend instead of in your slice is state which is why it is optional.
-      optionalOrderedList: [],
-    },
-    // Notice singleSpot has more data that the allSpots slice. Review your API Docs for more information.
-    singleSpot: {
-      spotData,
-      SpotImages: [imagesData],
-      Owner: {
-        ownerData,
-      },
+      Venues: [
+        {
+          id: number,
+          groupId: number,
+          address: string,
+          city: string,
+          state: string,
+          lat: float,
+          lng: float,
+        },
+      ],
+      // It would make sense to add a `Members` key here for when you get that data
+      Members: [
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Membership: {
+            status: string,
+          },
+        },
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Membership: {
+            status: string,
+          },
+        },
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Membership: {
+            status: string,
+          },
+        },
+      ],
     },
   },
-  // Again the idea here is two have separate slices for the different data responses you receive from your routes.
-  // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
-  reviews: {
-    // When on a single spot, use the spot slice.
-    spot: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        ReviewImages: [imagesData],
+  events: {
+    [eventId]: {
+      id: number,
+      groupId: number,
+      venueId: number,
+      name: string,
+      description: string,
+      type: string,
+      capacity: number,
+      price: float,
+      startDate: string,
+      endDate: string,
+      numAttending: number,
+      Group: {
+        id: number,
+        name: string,
+        private: boolean,
+        city: string,
+        state: string,
       },
-      optionalOrderedList: [],
-    },
-    // When on the user's reviews, use the user slice.
-    user: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        Spot: {
-          spotData,
-        },
-        ReviewImages: [imagesData],
+      Venue: {
+        id: number,
+        address: string,
+        city: string,
+        state: string,
+        lat: float,
+        lng: float,
       },
-      optionalOrderedList: [],
-    },
-  },
-  bookings: {
-    user: {
-      [bookingId]: {
-        bookingData,
-        Spot: {
-          spotData,
+      EventImages: [
+        {
+          id: number,
+          url: string,
+          preview: boolean,
         },
-      },
-      optionalOrderedList: [],
-    },
-    // Note here that your responses can actually be different here as well.
-    // HINT: What information should you see if you own this spot? (Refer to API Docs).
-    spot: {
-      [bookingId]: {
-        bookingData,
-      },
-      optionalOrderedList: [],
+        {
+          id: number,
+          url: string,
+          preview: boolean,
+        },
+      ],
+      // It would make sense to add `Attendees` key here for when you get that data.
+      Attendees: [
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Attendance: {
+            status: string,
+          },
+        },
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Attendance: {
+            status: string,
+          },
+        },
+        {
+          id: number,
+          firstName: string,
+          lastName: string,
+          Attendance: {
+            status: string,
+          },
+        },
+      ],
     },
   },
 };
