@@ -1,20 +1,25 @@
 ```js
 store = {
   session: { user: null },
-  groups: {
-    [groupId]: {
+  spots: {
+    // be sure to normalize your spot data
+    [spotId]: {
       id: number,
-      organizerId: number,
-      name: string,
-      about: string,
-      type: string | boolean,
-      private: boolean,
+      ownerId: number,
+      address: string,
       city: string,
       state: string,
+      country: string,
+      lat: float,
+      lng: float,
+      name: string,
+      description: string,
+      price: float,
       createdAt: string,
       updatedAt: string,
-      numMembers: number,
-      GroupImages: [
+      numReviews: number,
+      avgRating: float,
+      SpotImages: [
         {
           id: number,
           url: string,
@@ -26,118 +31,118 @@ store = {
           preview: boolean,
         },
       ],
-      Organizer: {
+      Owner: {
         id: number,
         firstName: string,
         lastName: string,
       },
-      Venues: [
+    },
+  },
+  // Again the idea here is to have separate slices for different categories of resources from your API. Organize your spot and user reviews how you see fit, but here is an example. An alternative would be nesting review data under `user` and `spot` slices, respectively.
+  reviews: {
+    bySpot: {
+      [spotId]: [
         {
           id: number,
-          groupId: number,
-          address: string,
-          city: string,
-          state: string,
-          lat: float,
-          lng: float,
-        },
-      ],
-      // It would make sense to add a `Members` key here for when you get that data
-      Members: [
-        {
-          id: number,
-          firstName: string,
-          lastName: string,
-          Membership: {
-            status: string,
+          userId: number,
+          spotId: number,
+          review: string,
+          stars: number,
+          createdAt: string,
+          updatedAt: string,
+          User: {
+            id: number,
+            firstName: string,
+            lastName: string,
           },
-        },
-        {
-          id: number,
-          firstName: string,
-          lastName: string,
-          Membership: {
-            status: string,
-          },
-        },
-        {
-          id: number,
-          firstName: string,
-          lastName: string,
-          Membership: {
-            status: string,
-          },
+          ReviewImages: [
+            {
+              id: number,
+              url: string,
+            },
+          ],
         },
       ],
     },
+    // When on the user's reviews, use the user slice.
+    byUser: {
+      [reviewId]: {
+        id: number,
+        userId: number,
+        spotId: number,
+        review: string,
+        stars: number,
+        createdAt: string,
+        updatedAt: string,
+        User: {
+          id: number,
+          firstName: string,
+          lastName: string,
+        },
+        Spot: {
+          id: number,
+          ownerId: number,
+          address: string,
+          city: string,
+          state: string,
+          country: string,
+          lat: float,
+          lng: float,
+          name: string,
+          price: number,
+          previewImage: string,
+        },
+        ReviewImages: [
+          {
+            id: number,
+            url: string,
+          },
+        ],
+      },
+    },
   },
-  events: {
-    [eventId]: {
-      id: number,
-      groupId: number,
-      venueId: number,
-      name: string,
-      description: string,
-      type: string,
-      capacity: number,
-      price: float,
-      startDate: string,
-      endDate: string,
-      numAttending: number,
-      Group: {
-        id: number,
-        name: string,
-        private: boolean,
-        city: string,
-        state: string,
-      },
-      Venue: {
-        id: number,
-        address: string,
-        city: string,
-        state: string,
-        lat: float,
-        lng: float,
-      },
-      EventImages: [
+  bookings: {
+    bySpot: {
+      [spotId]: [
         {
+          User: {
+            id: number,
+            firstName: string,
+            lastName: string,
+          },
           id: number,
-          url: string,
-          preview: boolean,
-        },
-        {
-          id: number,
-          url: string,
-          preview: boolean,
+          spotId: number,
+          userId: number,
+          startDate: string,
+          endDate: string,
+          createdAt: string,
+          updatedAt: string,
         },
       ],
-      // It would make sense to add `Attendees` key here for when you get that data.
-      Attendees: [
-        {
+    },
+    byUser: {
+      [spotId]: {
+        id: number,
+        spotId: number,
+        Spot: {
           id: number,
-          firstName: string,
-          lastName: string,
-          Attendance: {
-            status: string,
-          },
+          ownerId: number,
+          address: string,
+          city: string,
+          state: string,
+          country: string,
+          lat: float,
+          lng: float,
+          name: string,
+          price: float,
+          previewImage: string,
         },
-        {
-          id: number,
-          firstName: string,
-          lastName: string,
-          Attendance: {
-            status: string,
-          },
-        },
-        {
-          id: number,
-          firstName: string,
-          lastName: string,
-          Attendance: {
-            status: string,
-          },
-        },
-      ],
+        userId: number,
+        startDate: string,
+        endDate: string,
+        createdAt: string,
+        updatedAt: string,
+      },
     },
   },
 };
